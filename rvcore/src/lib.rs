@@ -9,3 +9,4 @@ pub use hart::Hart;
 pub use machine::Machine;
 pub use memory::RAM;
 pub mod csr;
+pub mod csr_error;

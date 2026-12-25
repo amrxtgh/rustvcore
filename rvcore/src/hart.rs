@@ -1,4 +1,5 @@
-use crate::isa::{rv32i, rv32zicsr::CsrFile};
+use crate::csr::Csr;
+use crate::isa::rv32i;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PrivilegeMode {
@@ -30,7 +31,7 @@ pub struct Hart {
     pub regs: [u32; XLEN as usize],
     pub pc: u32,
     pub mode: PrivilegeMode,
-    pub csrs: CsrFile,
+    pub csrs: Csr,
 }
 
 impl Hart {
@@ -39,7 +40,7 @@ impl Hart {
             regs: [0; XLEN as usize],
             pc: 0,
             mode: PrivilegeMode::Machine,
-            csrs: CsrFile::new(),
+            csrs: Csr::new(),
         }
     }
 
